@@ -1,0 +1,348 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+*,
+::after,
+::before {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+    opacity: 1;
+    overflow-y: scroll;
+    margin: 0;
+    border: none;
+    padding: none;
+}
+
+a {
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+li {
+    list-style: none;
+}
+
+h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.275rem;
+    color: var(--bs-emphasis-color);
+}
+
+.add{
+    margin-left: 70%;
+    margin-bottom: 2%;
+    margin-top: 1%;
+}
+
+.header{
+    font-size: 16px;
+    text-align: center;
+}
+
+.content{
+    text-align: center;
+    font-size: 15px;
+}
+
+.card-header{
+    text-align: left;
+    background-color: #a7333d;
+    color: white;
+    border: solid;
+    padding-top: 10px;
+    padding-bottom: 5px;
+
+}
+
+.modal-body{
+    text-align: left;
+}
+
+.search{
+    margin-top: 13%;
+}
+
+.h-100 {
+    background-color: white;
+}
+
+.pe-2{
+    color:rgb(255, 255, 255);
+}
+
+
+
+
+
+
+
+
+/* Layout for admin dashboard skeleton */
+
+.wrapper {
+    align-items: stretch;
+    display: flex;
+    width: 100%;
+}
+
+.h-100{
+    background-color: #94232d;
+    border-style: solid 1px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    border-radius: 2px;
+
+
+    
+}
+
+#sidebar {
+    max-width: 264px;
+    min-width: 264px;
+    background: var(--bs-dark);
+    transition: all 0.35s ease-in-out;
+}
+
+
+
+.main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 0;
+    overflow: hidden;
+    transition: all 0.35s ease-in-out;
+    width: 100%;
+    /* background: var(--bs-dark-bg-subtle); */
+}
+
+/* Sidebar Elements Style */
+
+.sidebar-logo {
+    padding: 1.15rem;
+    margin-left: 23%;
+}
+
+.sidebar-logo a {
+    color: #e9ecef;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+    list-style: none;
+    margin-bottom: 0;
+    padding-left: 0;
+    margin-left: 0;
+}
+
+.sidebar-header {
+    color: #e9ecef;
+    font-size: .75rem;
+    padding: 1.5rem 1.5rem .375rem;
+}
+
+a.sidebar-link {
+    padding: .625rem 1.625rem;
+    color: white;
+    position: relative;
+    display: block;
+    font-size: 0.875rem;
+}
+
+.sidebar-link[data-bs-toggle="collapse"]::after {
+    border: solid;
+    border-width: 0 .075rem .075rem 0;
+    content: "";
+    display: inline-block;
+    padding: 2px;
+    position: absolute;
+    right: 1.5rem;
+    top: 1.4rem;
+    transform: rotate(-135deg);
+    transition: all .2s ease-out;
+}
+
+.sidebar-link[data-bs-toggle="collapse"].collapsed::after {
+    transform: rotate(45deg);
+    transition: all .2s ease-out;
+}
+
+.sidebar-link{
+    color: white;
+
+}
+.sidebar-link:hover {
+    background-color: rgb(178, 84, 84);
+
+    
+  }
+
+
+.avatar {
+    height: 40px;
+    width: 40px;
+}
+
+.navbar-expand .navbar-nav {
+    margin-left: auto;
+}
+/* .navbar-expand{
+   
+
+} */
+
+.content {
+    flex: 1;
+    max-width: 100vw;
+    width: 100vw;
+}
+
+@media (min-width:768px) {
+    .content {
+        max-width: auto;
+        width: auto;
+    }
+}
+
+.card-body {
+    /* border-style: solid; */
+    margin-bottom: 24px;
+    box-shadow: 0 0 10px rgba(90, 88, 88, 0.5);
+
+   
+    
+}
+
+/* .py-4{
+    box-shadow: 0 0 .875rem 0 rgba(34, 46, 60, .05);
+
+} */
+
+/* .kaka{
+    display: flex;
+    flex-direction: column;
+    align-items: ;
+} */
+/* .illustration {
+    background-color:  var(--bs-primary-bg-subtle);
+    color: var(--bs-emphasis-color);
+} */
+
+.searchbar{
+    width: 200px;
+}
+
+.print{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.generate_pdf_btn{
+    position: relative;
+    right: 100px;
+    margin-top: 20px;
+    padding: 0px 50px;
+}
+
+.startlabel{
+    margin-right: 10px;
+}
+
+.con-btn{
+    width: 200px;
+}
+/* Sidebar Toggle */
+
+#sidebar.collapsed {
+    margin-left: -264px;
+}
+
+/* Footer and Nav */
+
+@media (max-width:767.98px) {
+
+    .js-sidebar {
+        margin-left: -264px;
+    }
+
+    #sidebar.collapsed {
+        margin-left: 0;
+    }
+
+    
+
+    .navbar,
+    footer {
+        width: 100vw;
+
+    }
+   
+
+}
+
+.navbar{
+    background-color:#a22630;
+    color: white;
+    border-radius: 1px;
+
+}
+
+/* Theme Toggler */
+
+.theme-toggle {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-65%);
+    text-align: center;
+    z-index: 10;
+    right: 0;
+    left: auto;
+    border: none;
+    background-color: var(--bs-body-color);
+}
+.btn{
+    background-color: #94232d;
+    color:white;
+    border-color: #94232d ;
+}
+.btn:hover{
+    background-color: rgb(175, 73, 73);
+    border-color:rgb(175, 73, 73) ;
+}
+
+.edit-btn{
+    background-color: rgb(61, 61, 243);
+    color: white;
+    border-color: rgb(61, 61, 243);
+}
+.edit-btn:hover{
+    background-color: rgb(77, 77, 245) ;
+    border-color: rgb(77, 77, 245);
+
+}
+
+html[data-bs-theme="dark"] .theme-toggle .fa-sun,
+html[data-bs-theme="light"] .theme-toggle .fa-moon {
+    cursor: pointer;
+    padding: 10px;
+    display: block;
+    font-size: 1.25rem;
+    color: #FFF;
+}
+
+html[data-bs-theme="dark"] .theme-toggle .fa-moon {
+    display: none;
+}
+
+html[data-bs-theme="light"] .theme-toggle .fa-sun {
+    display: none;
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Practice 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background-color: #a82430;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        .header img {
+            height: 60px;
+            vertical-align: middle;
+        }
+        .header h1 {
+            display: inline-block;
+            margin: 0;
+            font-size: 24px;
+            vertical-align: middle;
+        }
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+        .instructions {
+            margin: 1px auto;
+            max-width: 1500px;
+            text-align: left;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .instructions h2 {
+            color: #a82430;
+            font-size: 22px;
+        }
+        .instructions h3 {
+            text-align: center;
+            color: #a82430;
+            font-size: 25px;
+        }
+        .instructions ol {
+            margin: 0;
+            padding: 0 20px;
+        }
+        .instructions ol li {
+            margin: 10px 0;
+        }
+        .qr-code {
+            margin: 20px auto;
+            text-align: center;
+        }
+        .qr-code img {
+            max-width: 100%;
+            height: auto;
+        }
+        .flex-container {
+            display: flex;
+            flex-wrap: nowrap;
+        }
+        .steps{
+            margin-left: 15%;
+            margin-top: 5%;
+        }
+        .qr-right{
+            margin-right: 15%;
+        }
+
+    </style>
+</head>
+<body>
+
+<body>
+<!-- Class for header with LPU's Logo -->
+    <div class="header">
+        <img src="pictures/lpulogo.png">
+    </div>
+
+<!-- Class for container with QR -->
+    <div class="content">
+        <div class="instructions">
+            <h3>Hi! Welcome to COT Office!</h3>
+
+        <div class="flex-container">
+            <div class="steps">
+                <h2>Steps to follow:</h2>
+                <ol>
+                    <li>Enter your purpose of visit to COT Office.</li>
+                    <li>Ready your QR Code.</li>
+                    <li>Tap on “Request Camera Permissions”.</li>
+                    <li>Scan QR Code.</li>
+                </ol>
+            </div>
+
+            <div class="qr-code qr-right">
+                <img src="pictures/image.png" alt="QR Code">
+            </div>
+
+        </div>
+        </div>
+    </div>
+</body>
+</html>

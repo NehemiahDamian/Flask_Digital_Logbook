@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Time-out</title>
+    <script
+      src="https://unpkg.com/html5-qrcode"
+      type="text/javascript"
+    ></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background-color: #a82430;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        .header img {
+            height: 60px;
+            vertical-align: middle;
+        }
+        .header h1 {
+            display: inline-block;
+            margin: 0;
+            font-size: 24px;
+            vertical-align: middle;
+        }
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+        .instructions {
+            margin: 5px auto;
+            max-width: 600px;
+            text-align: left;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .instructions h2 {
+            text-align: center;
+            color: #a82430;
+            font-size: 22px;
+        }
+        .instructions ol {
+            margin: 0;
+            padding: 0 20px;
+        }
+        .instructions ol li {
+            margin: 10px 0;
+        }
+        .qr-code {
+            margin: 20px auto;
+            text-align: center;
+        }
+        .qr-code img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #reader, #readerbox{
+            width: 50%;
+            margin-left: 25%;
+        }
+
+        .purpose{
+            width: 50%;
+        }
+    </style>
+</head>
+<body>
+
+<body>
+<!-- Class for header with LPU's Logo -->
+    <div class="header">
+      <img src="{{ url_for('static', filename='image/lpulogo.png') }}"
+      >    </div>
+
+<!-- Class for container with QR -->
+    <div class="content">
+        <div class="instructions">
+            <h2>Thank you so much! 😊</h2>
+            <div class="qr-code">
+                <form action="/timeout" method="POST">
+                    <main id="content">
+                        <div id="reader"></div>
+                        <form action="/timeout" method="POST" id="logForm">
+                          <input type="hidden" name="text" id="text" />
+                        </form>
+                      </main>
+
+                      <script>
+                        const scanner = new Html5QrcodeScanner("reader", {
+                          qrbox: { width: 250, height: 250 },
+                          fps: 20,
+                        });
+                  
+                        scanner.render(success, error);
+                  
+                        function success(result) {
+                          document.getElementById("text").value = result;
+                          document.forms[0].submit(); // Submit the form directly after scanning the QR code
+                        }
+                  
+                        function error(err) {
+                          console.log(err);
+                        }
+                      </script>
+            </div>
+
+            <h2>Steps to follow:</h2>
+            <ol>
+                <li>Ready your QR Code.</li>
+                <li>Tap on “Request Camera Permissions”.</li>
+                <li>Scan QR Code.</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

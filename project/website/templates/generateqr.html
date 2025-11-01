@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Logs</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/ae360af17e.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .generate{
+            width: 250px;
+            height: 250px;
+            text-align: center;
+        }
+
+        .maincontent{
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            height: 80%;
+            justify-content: center;
+            margin-bottom: 100px;
+            width: 800px;
+            box-shadow: 0 0 10px rgba(90, 88, 88, 0.5);
+            position: relative;
+            left: 240px;
+            top: 40px;
+
+        }
+      
+        /* .forms, .title{
+            position: relative;
+
+            width: 450px;
+            right: 395px;
+        } */
+        .forms-generate{
+            height: 200px;
+            width: 500px;
+        }
+        .title{
+            position: relative;
+            top: 20px;
+            background-color: #94232d;
+            margin-bottom: 60px;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        .btn{
+            background-color: #94232d;
+            color:white;
+            border-color: #94232d ;
+        }
+        .btn:hover{
+            background-color: rgb(178, 84, 84);
+            border-color:rgb(178, 84, 84) ;
+        }
+        .btn-geenrate{
+            position: relative;
+            left: 35px;
+            bottom: 20px;
+        }
+       
+    </style>
+</head>
+<body>
+  <div class="wrapper">
+    <aside id="sidebar" class="js-sidebar">
+  <div class="h-100 ">
+    <div class="sidebar-logo">
+        <img src="/static/image/seal.png" class="img-fluid" alt="logo" width="100" margin-right="100%">
+    </div>
+    <ul class="sidebar-nav">
+        
+        
+        <li class="sidebar-item">
+            <a href="/studentregs" class="sidebar-link">
+                <i class="fa-solid fa-file-lines pe-2"></i>
+                Student Registration
+            </a>
+        </li>
+         <li class="sidebar-item">
+          <a href="/generateqr" class="sidebar-link" >
+              <i class="fa-solid fa-list pe-2"></i>
+              Generate Qr Code
+          </a>
+      </li><li class="sidebar-item">
+            <a href="/studentlogs" class="sidebar-link" >
+                <i class="fa-solid fa-list pe-2"></i>
+                Student Logs
+            </a>
+        </li>
+
+       
+    </ul>
+    <!-- Content For Sidebar -->
+    </div>
+    </aside><!-- Content For Sidebarending -->
+  <div class="main">
+    <nav class="navbar navbar-expand px-3 border-bottom">
+    <button class="btn" id="sidebar-toggle" type="button">
+    </button>
+    <div class="navbar-collapse navbar">
+        <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+                
+                
+                <a class="dropdown-item btn btn-danger btn-sm submit-button" id="logout" href="/logout">Logout</a>
+            </li>
+        </ul>
+    </div>
+    </nav>
+
+
+<main class="maincontent" >
+    <div class="title"> 
+   
+        <h1>Generate QR code</h1>
+     </div>
+     <div class="forms-generate">
+<form class="forms" method="POST">
+    {% if message %}
+        <div class="alert alert-warning">{{ message }}</div>
+    {% endif %}
+    <div class="form-group">
+        <label for="student_id">Select Student ID</label> <br/>
+        <select class="form-select" id="student_id" name="student_id">
+            {% for student_id in student_ids %}
+                <option value="{{ student_id }}">{{ student_id }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <br>
+    <button type="submit" class="btn btn-primary">Generate</button>
+</form>
+
+     </div>
+
+{% if generateCode %}
+<div class="qr-area">
+    <div class="generate">    <img  src="{{ generateCode }}" alt="QR Code" class="img-fluid">
+</div>
+  <br>
+    <a href="{{ generateCode }}" download="qrcode.png" class=" btn-geenrate btn btn-success">Download QR Code</a>
+{% endif %}
+</div>
+</main></div>
+
+    
+    
+</body>
+</html>
+<script>
+  
+</script>
